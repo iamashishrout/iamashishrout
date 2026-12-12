@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ashish Rout</title>
+<meta name="claude:search" content="Portfolio of Ashish Rout, interior architect and product designer. A working braille switchboard lights the page, spins fans and turns it into a blueprint. Includes product renders with hotspots, a floor-plan career history and a draggable material board.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Layout: a room you switch on. Left-aligned wide column; switchboard is the hero, each project is its own bench with its own gesture. */
+:root{color-scheme:dark;
+ --bg:#24170f;--panel:#342318;--fg:#f4ece0;--soft:#cdbba6;--brass:#e3ae64;--walnut:#7a5138;--line:#5a4231;--glow:rgba(255,196,110,.18);
+ --disp:"Anybody","Arial Narrow",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;
+ --bg:#f3ede3;--panel:#fffaf2;--fg:#2a1b12;--soft:#6b5647;--brass:#8a5420;--walnut:#7a5138;--line:#d8c9b5;--glow:rgba(255,205,130,.45)}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3ede3;--panel:#fffaf2;--fg:#2a1b12;--soft:#6b5647;--brass:#8a5420;--walnut:#7a5138;--line:#d8c9b5;--glow:rgba(255,205,130,.45)}
+:root[data-blue]{color-scheme:dark;--bg:#123a6b;--panel:#174479;--fg:#eef5ff;--soft:#b9d0ee;--brass:#ffd978;--walnut:#1c4f8f;--line:#5b86bf;--glow:rgba(190,220,255,.18)}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden;transition:background .5s,color .5s}
+:root[data-blue] body{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:32px 32px}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));position:relative;z-index:2}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.4rem,6.5vw,4.6rem);font-weight:800;font-variation-settings:"wdth" 75;transition:font-variation-settings .6s}
+h2:hover{font-variation-settings:"wdth" 130}
+h3{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+section{padding-block:clamp(56px,9vw,120px);scroll-margin-top:60px}
+.lead{color:var(--soft);margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:10px 18px;font-weight:500;text-decoration:none;display:inline-block;transition:transform .2s cubic-bezier(.3,2,.5,1),background .2s,border-color .2s}
+.btn:hover{border-color:var(--brass)}
+.btn:active{scale:.94}
+.btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header .wrap{display:flex;gap:6px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
+header b{font-family:var(--disp);font-size:1.15rem}
+nav{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:.95rem}
+nav a{text-decoration:none;background:linear-gradient(var(--brass),var(--brass)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+nav a:hover,nav a.on{background-size:100% 2px}
+.tape{height:12px;background:var(--panel);border-block:1px solid var(--line);position:relative;overflow:hidden}
+.tape i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:repeating-linear-gradient(90deg,#1c1713 0 1px,transparent 1px 8px) 0 100%/100% 5px no-repeat,#e9b93f}
+
+.hero{padding-block:clamp(28px,5vw,60px) 40px}
+h1{font-weight:900;text-transform:uppercase;white-space:nowrap;font-size:12vw;user-select:none;width:max-content}
+h1 span{display:inline-block;font-variation-settings:"wdth" 80,"wght" 800;transition:font-variation-settings .18s,translate .18s,color .18s}
+h1 .gap{width:.22em}
+.role{font:500 clamp(1.15rem,2.2vw,1.6rem)/1.4 var(--body);margin-top:18px;max-width:36ch}
+.boardzone{margin-top:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:center}
+.plate{padding:clamp(14px,4vw,42px) clamp(10px,3.4vw,36px);border-radius:22px;background:linear-gradient(160deg,#f1f1ef,#b9b8b5 45%,#d8d7d4 70%,#96948f);box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 2px 1px #fff,inset 0 -3px 4px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.25);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,22px);transform-style:preserve-3d;transition:transform .15s}
+.sw{border:0;padding:4px;background:#8b8985;border-radius:8px;box-shadow:inset 0 3px 6px rgba(0,0,0,.45),0 1px 0 #fff;aspect-ratio:1/2.05;perspective:300px;min-width:0}
+.key{height:100%;border-radius:6px;background:linear-gradient(#232221,#3b3a38);color:#e9e8e5;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14% 0 16%;transform:rotateX(-13deg);box-shadow:0 8px 0 -2px #0e0d0c,inset 0 1px 0 #666;transition:transform .14s cubic-bezier(.3,1.8,.5,1),box-shadow .14s,background .3s}
+.sw:hover .key{background:linear-gradient(#2d2b29,#4a4845)}
+.sw[aria-pressed="true"] .key{transform:rotateX(13deg);box-shadow:0 -7px 0 -2px #0e0d0c,inset 0 -1px 0 #666}
+.sw svg.ico{width:66%;aspect-ratio:1;transition:filter .3s,color .3s}
+.sw[aria-pressed="true"] svg.ico{color:#ffd27a;filter:drop-shadow(0 0 7px #ffb53a)}
+.br{width:34%;overflow:visible;fill:#e9e8e5}
+.swlabels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,22px);padding:12px clamp(10px,3.4vw,36px) 0;text-align:center;font-size:clamp(.72rem,1.6vw,.95rem);color:var(--soft);line-height:1.25}
+.status{font:700 clamp(1.4rem,2.6vw,2rem)/1.15 var(--disp);min-height:2.4em}
+
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#000;margin-top:22px;touch-action:pan-y;line-height:0}
+.stage>img{width:100%;height:auto;transition:filter .4s}
+:root[data-blue] .stage>img{filter:grayscale(1) contrast(1.2) brightness(.9) sepia(1) hue-rotate(170deg) saturate(3)}
+.project{display:block;margin-top:clamp(56px,8vw,100px)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.phead p{color:var(--soft);margin-top:8px}
+.spot{position:absolute;width:32px;height:32px;margin:-16px;border-radius:50%;border:2px solid #fff;background:rgba(20,15,10,.55);color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;transition:rotate .25s,background .2s,scale .2s}
+.spot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid #fff;animation:ping 2.4s infinite;pointer-events:none}
+.spot:hover{scale:1.2}
+.spot.open{rotate:45deg;background:#8a5f14}
+@keyframes ping{0%{scale:.7;opacity:1}100%{scale:1.5;opacity:0}}
+.note{margin-top:12px;border-left:0;min-height:3.4em;font-size:1rem}
+.note b{color:var(--brass)}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.thumbs button{border:2px solid transparent;padding:0;border-radius:8px;overflow:hidden;background:none;flex:1 1 0;min-width:0;line-height:0;transition:translate .2s}
+.thumbs button:hover{translate:0 -4px}
+.thumbs button[aria-pressed="true"]{border-color:var(--brass)}
+.hint{position:absolute;left:12px;bottom:12px;background:rgba(20,15,10,.72);color:#fff;border-radius:99px;padding:6px 14px;font-size:.85rem;line-height:1.4;pointer-events:none}
+.torch::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,55%) var(--y,45%),transparent 0 9%,rgba(5,3,2,.93) 26%);pointer-events:none}
+.roller{cursor:ew-resize;touch-action:pan-y}
+.roller .top{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--p,50%))}
+.pin{position:absolute;top:-2%;bottom:-2%;left:var(--p,50%);width:46px;margin-left:-23px;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.pin b{flex:1;width:100%;border-radius:50%/22%;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.14) 22px 23px) 0 var(--spin,0px),linear-gradient(90deg,#14110f,#77706a 38%,#2a2623 70%,#0c0a09);box-shadow:0 0 24px rgba(0,0,0,.6)}
+.pin i{width:22px;height:9%;background:linear-gradient(90deg,#4a1f16,#8c4a37,#4a1f16);border-radius:11px}
+.roller input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.roller:focus-within{outline:3px solid var(--brass)}
+
+.writer{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.writer input{font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;width:min(100%,260px)}
+.cells{display:flex;flex-wrap:wrap;gap:8px}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 9px 3px;text-align:center;min-width:38px;font-size:.85rem;animation:pop .3s}
+.cell svg{width:18px;display:block;margin:auto;fill:var(--fg)}
+@keyframes pop{from{scale:.5}}
+
+.practice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;margin-top:36px}
+.dialbox{position:relative;width:min(100%,400px);aspect-ratio:1;margin:auto}
+.knob{position:absolute;inset:26%;border-radius:50%;border:0;background:conic-gradient(from 20deg,#eee,#8f8d89,#e8e7e4,#77746f,#eee,#8f8d89,#eee);box-shadow:0 18px 30px -8px rgba(0,0,0,.6),inset 0 0 0 8px rgba(255,255,255,.25);transition:rotate .5s cubic-bezier(.3,1.5,.5,1);cursor:grab;touch-action:none}
+.knob::after{content:"";position:absolute;left:50%;top:9%;width:8px;height:22%;margin-left:-4px;border-radius:4px;background:#1c1713}
+.dl{position:absolute;translate:-50% -50%;white-space:nowrap;font-size:.9rem;padding:6px 12px}
+.pinfo h3{color:var(--brass)}
+.pinfo p{margin-top:14px}
+
+.plan{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start}
+.plan svg{width:100%;height:auto;fill:none;stroke:var(--fg);font-family:var(--body)}
+.room{cursor:pointer}
+.room rect{fill:transparent;stroke:none;transition:fill .25s}
+.room:hover rect,.room:focus-visible rect{fill:var(--glow)}
+.room.on rect{fill:var(--glow)}
+.plan text{fill:var(--fg);stroke:none}
+.plan .sm{fill:var(--soft);font-size:13px}
+#walker{transition:transform .9s cubic-bezier(.6,0,.3,1);fill:var(--brass);stroke:none}
+#jinfo ul{padding-left:18px;margin:14px 0 0}
+#jinfo li{margin-bottom:6px}
+#jinfo .when{color:var(--soft);margin-top:8px}
+.edu{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.edu div{border-top:2px solid var(--fg);padding-top:12px}
+.edu span{display:block;color:var(--soft);font-size:.95rem}
+
+.board{position:relative;height:520px;margin-top:18px;border-radius:18px;border:10px solid var(--walnut);background:var(--panel);overflow:hidden}
+.sample{position:absolute;width:148px;height:112px;border-radius:6px;padding:10px 12px;display:flex;align-items:flex-end;font-weight:700;line-height:1.2;box-shadow:0 8px 14px -4px rgba(0,0,0,.45);cursor:grab;touch-action:none;user-select:none;transition:scale .15s,box-shadow .15s,left .5s,top .5s,rotate .3s}
+.sample:hover{scale:1.04}
+.sample.drag{cursor:grabbing;scale:1.1;box-shadow:0 22px 30px -6px rgba(0,0,0,.55);transition:none}
+.m0{background:repeating-linear-gradient(94deg,#6b442a 0 9px,#54331f 9px 13px,#7a5033 13px 24px);color:#fff}
+.m1{background:repeating-linear-gradient(45deg,#d9b77e 0 5px,#b8945c 5px 7px),#d9b77e;color:#21170c}
+.m2{background:linear-gradient(120deg,#f3d58a,#a8781f 45%,#f6e0a0 60%,#96691a);color:#231803}
+.m3{background:radial-gradient(#555a5c 1px,transparent 1.5px) 0 0/9px 9px,#2e3132;color:#fff}
+.m4{background:radial-gradient(rgba(0,0,0,.2) 1px,transparent 1.4px) 0 0/5px 5px,#7c3b28;color:#fff}
+.m5{background:linear-gradient(160deg,#fff,#d9d6cf);color:#1c1713}
+.m6{background:linear-gradient(100deg,#eef0f2,#8d949b 40%,#fff 55%,#767d85);color:#111}
+.m7{background:repeating-linear-gradient(0deg,#1f4f8c 0 15px,#6f97c9 15px 16px);color:#fff}
+
+.mail{font:800 clamp(1.3rem,5.4vw,3.8rem)/1.1 var(--disp);font-variation-settings:"wdth" 70;overflow-wrap:anywhere;user-select:all;margin-block:24px}
+footer{color:var(--soft);font-size:.9rem;padding-block:30px 60px;border-top:1px solid var(--line)}
+
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 200%;background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:40;transition:translate .35s cubic-bezier(.3,1.6,.5,1);white-space:nowrap;visibility:hidden}
+#toast.show{translate:-50% 0;visibility:visible}
+#air,#ceil,#ring{position:fixed;pointer-events:none}
+#air{inset:0;width:100%;height:100%;z-index:1}
+#ceil{width:min(110vw,900px);aspect-ratio:1;top:calc(min(110vw,900px)/-2);right:calc(min(110vw,900px)/-3.4);fill:var(--fg);opacity:0;transition:opacity .8s;z-index:1}
+#ring{left:0;top:0;width:34px;height:34px;margin:-17px;border:1.5px solid var(--brass);border-radius:50%;z-index:50;transition:width .2s,height .2s,margin .2s;display:none}
+#ring.big{width:58px;height:58px;margin:-29px}
+#ring span{position:absolute;left:100%;top:100%;font:500 11px var(--body);color:var(--fg);white-space:nowrap;display:none}
+:root[data-blue] #ring span{display:block}
+.rip{position:fixed;width:10px;height:10px;margin:-5px;border:2px solid var(--brass);border-radius:50%;pointer-events:none;z-index:45;animation:rip .5s forwards}
+@keyframes rip{to{scale:6;opacity:0}}
+
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:60;background:var(--panel);padding:8px 14px}
+.hero{padding-block:clamp(28px,5vw,56px) 56px;text-align:center}
+.hello{display:flex;gap:14px;align-items:center;justify-content:center;font-size:clamp(1.1rem,2.4vw,1.5rem)}
+.avatar{width:clamp(72px,11vw,116px);aspect-ratio:1;border-radius:50%;border:3px solid var(--brass);padding:0;overflow:hidden;background:var(--walnut);line-height:0;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover;transition:scale .3s}.avatar:hover img{scale:1.14}
+.hero h1{margin:14px auto 0}
+.tag{font:700 clamp(1.3rem,3.2vw,2.3rem)/1.2 var(--disp);max-width:26ch;margin:14px auto 0;text-wrap:balance}
+.fan5{display:flex;justify-content:center;align-items:center;margin:clamp(36px,6vw,70px) 0;padding:0 4%}
+.fan5 button{flex:1 1 0;min-width:0;max-width:250px;aspect-ratio:3/4;margin:0 -1.6%;padding:0;border:4px solid var(--panel);border-radius:18px;overflow:hidden;background:var(--walnut);box-shadow:0 20px 30px -12px rgba(0,0,0,.55);rotate:var(--r);translate:0 var(--y);transition:rotate .35s,translate .35s,scale .35s cubic-bezier(.3,1.8,.5,1),flex-grow .4s;position:relative}
+.fan5 img{width:100%;height:100%;object-fit:cover}
+.fan5 button:hover,.fan5 button:focus-visible{rotate:0deg;translate:0 -18px;scale:1.08;flex-grow:1.7;z-index:3}
+.hero p.bio{margin:0 auto 22px;color:var(--soft)}
+.hero .row{justify-content:center}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 20px;text-decoration:none;overflow:hidden;transition:transform .18s,border-color .2s;display:flex;flex-direction:column;gap:12px}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),var(--glow),transparent 70%);pointer-events:none}
+.card:hover{border-color:var(--brass)}
+.card svg{width:52px;height:52px;fill:none;stroke:var(--brass);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260}
+.card:hover svg{animation:draw 1s ease}
+@keyframes draw{from{stroke-dashoffset:260}to{stroke-dashoffset:0}}
+.card h3{font-size:1.45rem}.card p{color:var(--soft);font-size:.98rem}
+
+.gallery{columns:3 260px;column-gap:14px;margin-top:30px}
+.gallery button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--panel);line-height:0;position:relative;break-inside:avoid;cursor:zoom-in}
+.gallery img{width:100%;height:auto;transition:scale .5s}
+.gallery button:hover img,.gallery button:focus-visible img{scale:1.09}
+.gallery span{position:absolute;left:10px;bottom:10px;line-height:1.4;font-size:.85rem;background:rgba(36,23,15,.85);color:#fff;border-radius:99px;padding:5px 12px;translate:0 180%;transition:translate .3s}
+.gallery button:hover span,.gallery button:focus-visible span{translate:0 0}
+.gallery button.tall img{aspect-ratio:4/5;object-fit:cover}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);color:#fff;text-align:center}
+dialog::backdrop{background:rgba(15,8,4,.92)}
+dialog img{max-width:100%;max-height:76vh;border-radius:12px}
+dialog .row{justify-content:center;margin-top:10px}
+dialog .btn{background:#342318;color:#fff;border-color:#7a5138}
+
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.tool{height:170px;perspective:700px;background:none;border:0;padding:0;text-align:left;min-width:0}
+.tool>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
+.tool[aria-pressed="true"]>span{transform:rotateY(180deg)}
+.tool span span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);background:var(--panel)}
+.tool span span+span{transform:rotateY(180deg);background:var(--walnut);color:#fff;justify-content:center;font-size:.95rem;line-height:1.45}
+.tool b{font:800 2.6rem/1 var(--disp);color:var(--brass)}.tool i{font-style:normal;font-weight:700;line-height:1.25}
+.tool:hover>span{translate:0 -6px}
+
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;margin:30px 0 64px}
+.portrait{border-radius:200px 200px 22px 22px;overflow:hidden;line-height:0;background:var(--walnut);transition:transform .15s}
+.portrait img{width:100%;height:auto}
+.about p+p{margin-top:16px}
+.cta{text-align:center}.cta .mail,.cta p{margin-inline:auto}.cta .row{justify-content:center}.cta .lead{margin-top:20px}
+footer.wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+#dockbtn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:41;box-shadow:0 8px 24px rgba(0,0,0,.4);background:var(--fg);color:var(--bg)}
+#dock{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(68px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100vw - 24px));max-height:calc(100vh - 150px);overflow:auto;z-index:41;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 24px 50px rgba(0,0,0,.5);animation:pop .25s}
+#dock .plate{padding:16px 12px;gap:8px}
+#dock .swlabels{gap:8px;padding:8px 12px 0;font-size:.72rem}
+#dock .status{font-size:1.15rem;min-height:0;margin-top:10px}#dock .lead{margin-top:4px;font-size:.85rem}
+@media (pointer:fine){#ring{display:block}}
+@media (max-width:760px){
+ .plan,.about{grid-template-columns:minmax(0,1fr)}
+ .cards,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card{padding:18px 14px}.card h3{font-size:1.15rem}
+ .fan5{padding:0 2%}.fan5 button{border-width:2px;border-radius:10px}
+ header nav{order:3;width:100%}
+ .board{height:640px}.sample{width:126px;height:96px;font-size:.9rem}
+ .spot{width:26px;height:26px;margin:-13px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<canvas id="air" aria-hidden="true"></canvas>
+<svg id="ceil" viewBox="-100 -100 200 200" aria-hidden="true"><g id="blades"><path id="bl" d="M-5 -12 C-14 -50 -12 -90 2 -96 C16 -92 12 -50 5 -12Z"/><use href="#bl" transform="rotate(120)"/><use href="#bl" transform="rotate(240)"/><circle r="15"/></g></svg>
+<div id="ring" aria-hidden="true"><span></span></div>
+
+<a class="skip btn" href="#home">Skip to content</a>
+<header>
+ <div class="wrap">
+  <b>Ashish Rout</b>
+  <nav><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About me</a></nav>
+  <div class="row"><button class="btn" id="snd" aria-pressed="false">Sound off</button><a class="btn" href="#hello">Let's connect</a></div>
+ </div>
+ <div class="tape" aria-hidden="true"><i id="tape"></i></div>
+</header>
+
+<main>
+<section class="hero wrap" id="home">
+ <div class="hello"><button class="avatar" id="avatar" aria-label="Say hi"><img src="img/ashish.webp" alt="Ashish Rout"></button><span>Hello, I'm</span></div>
+ <h1 id="name" aria-label="Ashish Rout"></h1>
+ <p class="tag">I design spaces to be lived in and objects to be reached for.</p>
+ <div class="fan5" id="fan5"></div>
+ <p class="bio">An interior architect and multidisciplinary designer from Ludhiana, working across interiors, products, fashion and digital media.</p>
+ <div class="row"><a class="btn" href="#about">More about me</a><button class="btn" id="try">Try my switches</button></div>
+</section>
+
+<section class="wrap" id="services">
+ <h2>What can I help you with?</h2>
+ <div class="cards" id="cards"></div>
+</section>
+
+<section class="wrap" id="archive">
+ <h2>Visual archive</h2>
+ <p class="lead">Tap any render to open it.</p>
+ <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="wrap" id="toolkit">
+ <h2>My creative toolkit</h2>
+ <p class="lead">Flip a card to see how I use it.</p>
+ <div class="tools" id="tools"></div>
+</section>
+
+<section class="wrap" id="projects">
+ <h2>Beyond the visuals</h2>
+ <p class="lead">A closer look at four projects. Turn, poke, light and roll them.</p>
+ <article class="project">
+  <div class="phead"><div><h3>Braille switch plate</h3><p>Five rockers, each with a raised symbol and braille dots, so a switch can be found by touch.</p></div></div>
+  <div class="stage" id="turn"><img id="turnimg" src="img/switch-angle.webp" alt="Five-switch plate with raised icons and braille dots"><span class="hint">Move or drag across to turn it</span></div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="writer">
+   <label for="word">Write your name in braille</label>
+   <input id="word" maxlength="14" value="Ashish" autocomplete="off">
+   <div class="cells" id="cells"></div>
+  </div>
+ </article>
+
+ <article class="project">
+  <div class="phead"><div><h3>Pedal vending cart</h3><p>A street cart with stepped display trays, brass edging and a woven canopy.</p></div>
+   <div class="row"><button class="btn view" data-v="studio" aria-pressed="true">In the studio</button><button class="btn view" data-v="night" aria-pressed="false">After dark</button></div></div>
+  <div class="stage" id="cart"><img id="cartimg" src="img/cart-studio.webp" alt="Wooden pedal vending cart with cane umbrella"></div>
+  <p class="note" aria-live="polite">Tap a circle to look closer.</p>
+ </article>
+
+ <article class="project">
+  <div class="phead"><div><h3>Stacked side table</h3><p>Offset timber loops that alternate in tone, under a glass top.</p></div>
+   <button class="btn" id="torchbtn" aria-pressed="false">Use a torch</button></div>
+  <div class="stage" id="tower"><img src="img/tower.webp" alt="Side table made of stacked wooden loops with a glass top"></div>
+  <p class="note" aria-live="polite">Tap a circle to look closer.</p>
+ </article>
+
+ <article class="project">
+  <div class="phead"><div><h3>Chakla belan set</h3><p>A hinged timber case with a stone rolling slab inside, and a tapered stone belan.</p></div>
+   <div class="row"><button class="btn rv" data-v="kitchen" aria-pressed="true">In the kitchen</button><button class="btn rv" data-v="rolling" aria-pressed="false">On the desk</button></div></div>
+  <div class="stage roller" id="roller">
+   <img id="rbase" src="img/kitchen.webp" alt="Rolling set with timber lid open, stone slab and stone rolling pin">
+   <img class="top" id="rtop" src="img/kitchen-sketch.webp" alt="">
+   <div class="pin"><i></i><b></b><i></i></div>
+   <input type="range" id="roll" min="0" max="100" value="62" aria-label="Roll between render and line drawing">
+  </div>
+  <p class="note">Drag the pin to roll the line drawing into the finished render.</p>
+ </article>
+</section>
+
+<section class="wrap" id="about">
+ <h2>About me</h2>
+ <div class="about">
+  <div class="portrait" id="portrait"><img src="img/ashish.webp" alt="Portrait of Ashish Rout"></div>
+  <div>
+   <p>I'm Ashish. I trained in architectural assistantship, then interior and furniture design, and I'm now studying for a Master of Design in industrial and product design.</p>
+   <p>I've spent about three years on residential, commercial and hospitality interiors, alongside social media, fashion styling and choreography, including brand work with Forever 21.</p>
+   <p>I care about where looks, comfort and usefulness meet.</p>
+  </div>
+ </div>
+ <h3>Walk through my career</h3>
+ <p class="lead">Every studio is a room. Tap one to walk in.</p>
+ <div class="plan">
+  <svg viewBox="0 0 600 420" id="floor" aria-label="Floor plan of career">
+   <g class="room" data-r="0" tabindex="0" role="button" aria-label="Svasa Architects"><rect x="20" y="20" width="250" height="180"/><text x="40" y="60" font-size="22" font-weight="700">Svasa</text><text class="sm" x="40" y="82">Hyderabad, 2023</text></g>
+   <g class="room" data-r="1" tabindex="0" role="button" aria-label="Dawning Era Architects"><rect x="270" y="20" width="310" height="180"/><text x="290" y="60" font-size="22" font-weight="700">Dawning Era</text><text class="sm" x="290" y="82">Jalandhar, 2024</text></g>
+   <g class="room" data-r="2" tabindex="0" role="button" aria-label="House of Aarch 6"><rect x="270" y="200" width="310" height="200"/><text x="290" y="340" font-size="22" font-weight="700">House of Aarch 6</text><text class="sm" x="290" y="362">Ludhiana, 2025 to now</text></g>
+   <g class="room" data-r="3" tabindex="0" role="button" aria-label="Master of Design"><rect x="20" y="200" width="250" height="200"/><text x="40" y="340" font-size="22" font-weight="700">M.Design</text><text class="sm" x="40" y="362">In progress, to 2027</text></g>
+   <g stroke-width="7" stroke-linecap="square"><path d="M20 20H580V400H20Z"/><path d="M270 20V80M270 140V260M270 320V400M20 200H120M180 200H390M450 200H580"/></g>
+   <g stroke-width="1" opacity=".6"><path d="M270 80A60 60 0 0 1 330 140H270M270 260A60 60 0 0 0 210 320H270M390 200A60 60 0 0 0 450 260V200"/></g>
+   <g id="walker"><circle r="11"/><circle r="20" fill="none" stroke="currentColor" opacity=".35" style="stroke:var(--brass)"/></g>
+  </svg>
+  <div id="jinfo" aria-live="polite"></div>
+ </div>
+ <div class="edu">
+  <div><b>M.Design, Industrial and Product Design</b><span>Lovely Professional University, 2025 to 2027</span></div>
+  <div><b>B.Design, Interior and Furniture Design</b><span>Lovely Professional University, 2021 to 2024</span></div>
+  <div><b>Diploma, Architectural Assistantship</b><span>Lovely Professional University, 2017 to 2020</span></div>
+ </div>
+</section>
+
+<section class="wrap cta" id="hello">
+ <h2>Let's build something together</h2>
+ <div class="mail" id="mail">iamashishrout@gmail.com</div>
+ <div class="row">
+  <button class="btn" id="copy">Copy email</button>
+  <a class="btn" href="mailto:iamashishrout@gmail.com">Write to me</a>
+  <a class="btn" href="https://www.linkedin.com/in/iamashishrout" target="_blank" rel="noopener">LinkedIn</a>
+ </div>
+ <p class="lead">I speak English, Hindi and Punjabi.</p>
+</section>
+</main>
+<footer class="wrap"><span>Spaces, objects and stories. Designed in India.</span><span>© 2026 Ashish Rout. <a href="#" id="up">Back to top</a></span></footer>
+
+<button class="btn" id="dockbtn" aria-expanded="false" aria-controls="dock">Room switches</button>
+<div id="dock" hidden>
+ <div class="plate" id="plate"></div>
+ <div class="swlabels" id="swl"></div>
+ <p class="status" id="status" aria-live="polite">Five switches. Start with any one.</p>
+ <p class="lead" id="sub">The dots are braille: L, F, W, C and T. Keys 1 to 5 work too.</p>
+</div>
+<dialog id="box" aria-label="Render viewer"><img id="big" alt=""><p id="cap"></p><div class="row"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><button class="btn" id="shut">Close</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* sound */
+let ac,sound=false;
+function tick(f=1800,d=.04){if(!sound)return;ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f/6,t+d);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+$('#snd').onclick=e=>{sound=!sound;e.target.setAttribute('aria-pressed',sound);e.target.textContent=sound?'Sound on':'Sound off';tick()};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* braille */
+const B={a:'1',b:'12',c:'14',d:'145',e:'15',f:'124',g:'1245',h:'125',i:'24',j:'245',k:'13',l:'123',m:'134',n:'1345',o:'135',p:'1234',q:'12345',r:'1235',s:'234',t:'2345',u:'136',v:'1236',w:'2456',x:'1346',y:'13456',z:'1356'};
+const cell=(ch,cls)=>`<svg class="${cls||''}" viewBox="0 0 20 32" aria-hidden="true">${[1,2,3,4,5,6].map(n=>(B[ch]||'').includes(n)?`<circle cx="${n>3?15:5}" cy="${5+((n-1)%3)*11}" r="4"/>`:'').join('')}</svg>`;
+function write(){const w=$('#word').value.toLowerCase().replace(/[^a-z ]/g,'');$('#cells').innerHTML=[...w].map(c=>c==' '?'<span style="width:14px"></span>':`<div class="cell">${cell(c)}${c.toUpperCase()}</div>`).join('')||'<span>Type a letter from A to Z.</span>'}
+$('#word').oninput=()=>{write();tick(2600)};write();
+
+/* switches */
+const I={l:'<circle cx="24" cy="20" r="10"/><path d="M19 29l2 9h6l2-9M21 42h6M24 2v5M9 8l4 4M39 8l-4 4M4 21h6M38 21h6"/>',
+f:'<circle cx="24" cy="24" r="3"/><path d="M24 21C14 14 18 4 25 5s8 11 1 17M27 25c11-4 19 5 14 11s-14 1-16-9M21 26c-2 12-15 14-17 6s8-13 17-9"/>',
+w:'<path d="M5 18c11-11 27-11 38 0M12 26c7-7 17-7 24 0M19 33c3-3 7-3 10 0"/><circle cx="24" cy="40" r="2"/>',
+c:'<circle cx="24" cy="26" r="5"/><path d="M21 21V5h6v16M28 29l14 8-3 5-14-9M20 29L6 37l3 5 14-9"/>',
+t:'<rect x="4" y="20" width="40" height="8" rx="3"/><path d="M24 8v6M14 10l3 5M34 10l-3 5M24 34v6M14 38l3-5M34 38l-3-5"/>'};
+const S=[['l','Light'],['f','Fan'],['w','Wi-Fi'],['c','Ceiling fan'],['t','Tube light']];
+$('#plate').innerHTML=S.map(([k,n])=>`<button class="sw" data-k="${k}" aria-pressed="false" aria-label="${n}"><span class="key"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>${cell(k,'br')}</span></button>`).join('');
+$('#swl').innerHTML=S.map(s=>`<span>${s[1]}</span>`).join('');
+const on={l:false,f:false,w:false,c:false,t:false};
+const isLight=()=>root.dataset.theme?root.dataset.theme=='light':matchMedia('(prefers-color-scheme:light)').matches;
+const sw=k=>$(`.sw[data-k="${k}"]`);
+function paint(){for(const k in on)sw(k).setAttribute('aria-pressed',on[k])}
+const say={l:['Lights on.','Lights off.'],f:['A breeze of cane fibres.','The air settles.'],w:['Connected. My email is one tap away.','Disconnected.'],c:['Ceiling fan spinning up.','Winding down.'],t:['Drawing mode. The room is now a blueprint.','Back to the finished room.']};
+function flip(k){on[k]=!on[k];paint();tick(on[k]?2000:1100,.05);navigator.vibrate&&navigator.vibrate(12);
+ $('#status').textContent=say[k][on[k]?0:1];
+ if(k=='l')root.dataset.theme=on.l?'light':'dark';
+ if(k=='t')root.toggleAttribute('data-blue',on.t);
+ if(k=='c')$('#ceil').style.opacity=on.c?.14:0;
+ const s=$('#sub');
+ if(k=='w'&&on.w)s.innerHTML='<a href="#hello">Go to say hello</a>';
+ else s.textContent=Object.values(on).every(Boolean)?'Everything is on. You found the whole room.':Object.values(on).filter(Boolean).length+' of 5 switched on.';
+ wake()}
+$$('.sw').forEach(b=>b.onclick=()=>flip(b.dataset.k));
+on.l=isLight();paint();
+addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;const s=S[+e.key-1];if(s)flip(s[0])});
+const pl=$('#plate');
+if(!calm){pl.onpointermove=e=>{const r=pl.getBoundingClientRect();pl.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*9}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*9}deg)`};pl.onpointerleave=()=>pl.style.transform=''}
+
+/* name: letters stretch toward the pointer */
+const h=$('#name');h.innerHTML=[...'Ashish Rout'].map(c=>c==' '?'<span class="gap"></span>':`<span aria-hidden="true">${c}</span>`).join('');
+const letters=[...h.children];
+function fit(){h.style.fontSize='100px';const w=h.parentElement.clientWidth-40;h.style.fontSize=Math.min(100*w/h.offsetWidth*.93,210)+'px'}
+addEventListener('resize',fit);fit();document.fonts&&document.fonts.ready.then(fit);
+addEventListener('pointermove',e=>{if(calm)return;for(const l of letters){const r=l.getBoundingClientRect(),d=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2),n=Math.max(0,1-d/230);
+ l.style.fontVariationSettings=`"wdth" ${80+n*40},"wght" ${800-n*550}`;l.style.translate=`0 ${-n*10}px`;l.style.color=n>.55?'var(--brass)':''}},{passive:true});
+letters.forEach(l=>l.onclick=()=>{tick(500+Math.random()*900,.12);!calm&&l.animate&&l.animate([{rotate:'0deg'},{rotate:'-12deg'},{rotate:'9deg'},{rotate:'0deg'}],450)});
+
+/* fans */
+const cv=$('#air'),cx=cv.getContext('2d');let bits=[],speed=0,ang=0,running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',size);size();
+function wake(){if(!running){running=true;requestAnimationFrame(frame)}}
+function frame(){speed+=((on.c?7:0)-speed)*.02;ang+=calm?0:speed;$('#blades').setAttribute('transform',`rotate(${ang})`);
+ if(on.f&&!calm&&bits.length<60)bits.push({x:-20,y:Math.random()*cv.height,v:3+Math.random()*5,a:Math.random()*6,s:5+Math.random()*12});
+ cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='#c69a55';cx.lineWidth=2;
+ bits=bits.filter(b=>b.x<cv.width+30);
+ for(const b of bits){b.x+=b.v;b.a+=.07;b.y+=Math.sin(b.a)*1.6;cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x+Math.cos(b.a)*b.s,b.y+Math.sin(b.a)*b.s);cx.stroke()}
+ if(on.f&&!calm)letters.forEach((l,i)=>l.style.rotate=Math.sin(Date.now()/180+i)*3+'deg');else letters.forEach(l=>l.style.rotate='');
+ if(on.f||on.c||bits.length||speed>.05)requestAnimationFrame(frame);else running=false}
+
+/* switch plate turntable */
+const V=[['switch-front','Front'],['switch-angle','Three-quarter'],['switch-end','End on'],['switch-low','Low angle']];
+let cur=1;
+function view(i){if(i==cur)return;cur=i;$('#turnimg').src=`img/${V[i][0]}.webp`;$$('#thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));tick(1500,.02)}
+$('#thumbs').innerHTML=V.map((v,i)=>`<button aria-label="${v[1]} view" aria-pressed="${i==1}"><img src="img/${v[0]}.webp" alt=""></button>`).join('');
+$$('#thumbs button').forEach((b,i)=>b.onclick=()=>view(i));
+$('#turn').onpointermove=e=>{const r=e.currentTarget.getBoundingClientRect();view(Math.min(3,Math.max(0,Math.floor((e.clientX-r.left)/r.width*4))))};
+
+/* hotspots */
+const H={studio:[[54,14,'Woven canopy','A wide cane-textured shade on a brass mast.'],[54,44,'Brass edging','Every tray is framed, which protects the corners.'],[37,63,'Stepped trays','Four tiers put all the goods in view at once.'],[34,79,'Lower bay','Open storage under the display.'],[72,41,'Leather seat','Stitched saddle and grip for the vendor.'],[60,76,'Spoked wheels','Slim rims keep the cart visually light.']],
+night:[[52,15,'Canopy underside','Ribs show how the shade is held.'],[52,36,'Telescopic-style mast','A stepped brass pole carries the shade.'],[49,58,'Vendor side','Open shelves face the person pedalling.'],[37,53,'Saddle','Flat padded seat over the single wheel.'],[37,69,'Third wheel','Three wheels keep it standing when parked.']],
+tower:[[52,20,'Glass top','Fixed on four metal pins, so the frame stays visible.'],[62,42,'Lit shelf','The pale loops carry warm light for objects on show.'],[47,55,'Dark loop','Darker timber alternates with pale to mark each level.'],[40,31,'Steel rod','One slim rod ties the offset boxes together.'],[47,81,'Chrome runners','Two sled feet lift the timber off the floor.']]};
+function spots(stage,key){stage.querySelectorAll('.spot').forEach(s=>s.remove());const note=stage.nextElementSibling;note.textContent='Tap a circle to look closer.';
+ H[key].forEach(([x,y,t,d])=>{const b=document.createElement('button');b.className='spot';b.style.left=x+'%';b.style.top=y+'%';b.textContent='+';b.setAttribute('aria-label',t);
+  b.onclick=()=>{const was=b.classList.contains('open');stage.querySelectorAll('.spot').forEach(s=>s.classList.remove('open'));tick(2400);
+   if(was){note.textContent='Tap a circle to look closer.';return}b.classList.add('open');note.innerHTML=`<b>${t}.</b> ${d}`};stage.appendChild(b)})}
+spots($('#cart'),'studio');spots($('#tower'),'tower');
+$$('.view').forEach(b=>b.onclick=()=>{const v=b.dataset.v;$('#cartimg').src=`img/cart-${v}.webp`;$$('.view').forEach(x=>x.setAttribute('aria-pressed',x==b));spots($('#cart'),v);tick()});
+$('#torchbtn').onclick=e=>{const o=$('#tower').classList.toggle('torch');e.target.setAttribute('aria-pressed',o);e.target.textContent=o?'Put the torch away':'Use a torch';tick()};
+$('#tower').onpointermove=$('#tower').onpointerdown=e=>{const t=e.currentTarget,r=t.getBoundingClientRect();t.style.setProperty('--x',e.clientX-r.left+'px');t.style.setProperty('--y',e.clientY-r.top+'px')};
+let lr=62;const rs=$('#roller').style;rs.setProperty('--p','62%');
+$('#roll').oninput=e=>{const v=+e.target.value;rs.setProperty('--p',v+'%');rs.setProperty('--spin',v*6+'px');if(Math.abs(v-lr)>5){lr=v;tick(300,.02)}};
+$$('.rv').forEach(b=>b.onclick=()=>{const v=b.dataset.v;$('#rbase').src=`img/${v}.webp`;$('#rtop').src=`img/${v}-sketch.webp`;$$('.rv').forEach(x=>x.setAttribute('aria-pressed',x==b));tick()});
+
+/* hero fan of five */
+[['switch-angle','Braille switch plate',-9,26],['cart-studio','Vending cart',-4,8],['kitchen','Chakla belan set',0,0],['tower','Stacked side table',4,8],['rolling','Rolling set on a desk',9,26]].forEach(([f,n,r,y])=>{const b=document.createElement('button');b.style.setProperty('--r',r+'deg');b.style.setProperty('--y',y+'px');b.setAttribute('aria-label','Open '+n);b.innerHTML=`<img src="img/${f}.webp" alt="">`;b.onclick=()=>openBox(G.findIndex(g=>g[0]==f));$('#fan5').appendChild(b)});
+
+/* services */
+$('#cards').innerHTML=[['Interior design','Residential and commercial interiors, from first concept to site coordination.','<path d="M6 44V14L26 6l20 8v30M6 44h40M18 44V28h16v16M26 28v16"/>'],
+['Drawings and 3D','Detailed 2D drawings and immersive visuals that show a space before it is built.','<path d="M26 5l19 10v22L26 47 7 37V15zM7 15l19 10 19-10M26 25v22"/>'],
+['Product and furniture','Furniture and everyday objects shaped around how people hold and use them.','<path d="M12 6v24h28M12 30v16M40 30v16M12 20h10M8 46h8M36 46h8"/>'],
+['Brand and social content','Reels, infographics and photos that tell a design story in one voice.','<path d="M8 10h36v26H24l-10 9v-9H8zM22 17l12 6-12 7z"/>']].map(([t,d,i])=>`<a class="card" href="#projects"><svg viewBox="0 0 52 52">${i}</svg><h3>${t}</h3><p>${d}</p></a>`).join('');
+$$('.card').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');if(!calm)c.style.transform=`perspective(700px) rotateX(${(.5-y/r.height)*8}deg) rotateY(${(x/r.width-.5)*8}deg)`};c.onpointerleave=()=>{c.style.transform='';c.style.setProperty('--mx','-300px')};c.onclick=()=>tick()});
+
+/* archive and viewer */
+const G=[['cart-studio','Vending cart, studio'],['tower','Stacked side table'],['switch-angle','Switch plate, three-quarter'],['kitchen','Chakla belan set'],['cart-night','Vending cart, after dark'],['switch-front','Switch plate, front'],['rolling','Rolling set on a desk'],['switch-end','Switch plate, end on'],['switch-low','Switch plate, low angle']];
+$('#gallery').innerHTML=G.map(([f,n])=>`<button aria-label="Open ${n}"><img src="img/${f}.webp" alt="" loading="lazy"><span>${n}</span></button>`).join('');
+let gi=0;const box=$('#box');
+function show(i){gi=(i+G.length)%G.length;$('#big').src=`img/${G[gi][0]}.webp`;$('#big').alt=G[gi][1];$('#cap').textContent=G[gi][1];tick(1500)}
+function openBox(i){show(i);box.showModal()}
+$$('#gallery button').forEach((b,i)=>b.onclick=()=>openBox(i));
+$('#prev').onclick=()=>show(gi-1);$('#next').onclick=()=>show(gi+1);$('#shut').onclick=()=>box.close();
+box.onclick=e=>{if(e.target==box)box.close()};box.onkeydown=e=>{if(e.key=='ArrowLeft')show(gi-1);if(e.key=='ArrowRight')show(gi+1)};
+
+/* toolkit */
+$('#tools').innerHTML=[['Ac','AutoCAD','Accurate 2D drawings for layouts and site work.'],['Su','SketchUp','Quick 3D models to test form and space.'],['En','Enscape','Walk a client through a space in real time.'],['Lu','Lumion','Atmospheric renders with light and landscape.'],['Mb','Mood boards','Set the direction with a client before drawing begins.'],['Mp','Material palettes','Finishes and textures chosen to work together.'],['Cd','Concept development','Turn a brief into one clear idea.'],['Cc','Client communication','Present, listen, revise and keep the project moving.']].map(([a,n,d])=>`<button class="tool" aria-pressed="false"><span><span><b>${a}</b><i>${n}</i></span><span>${d}</span></span></button>`).join('');
+$$('.tool').forEach(t=>t.onclick=()=>{t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!='true');tick(1400)});
+
+/* switches dock, portrait */
+const dock=$('#dock'),db=$('#dockbtn');
+function openDock(o){dock.hidden=!o;db.setAttribute('aria-expanded',o);db.textContent=o?'Close switches':'Room switches';tick()}
+db.onclick=()=>openDock(dock.hidden);$('#try').onclick=()=>openDock(true);$('#sub').addEventListener('click',e=>{if(e.target.matches('a'))openDock(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!dock.hidden)openDock(false)});
+const hi=['Hi there!','Namaste!','Sat Sri Akal!'];let h_i=0;
+$('#avatar').onclick=e=>{toast(hi[h_i++%3]);tick(2000);!calm&&e.currentTarget.animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:600,easing:'ease-out'})};
+const po=$('#portrait');if(!calm){po.onpointermove=e=>{const r=po.getBoundingClientRect();po.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*12}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*10}deg)`};po.onpointerleave=()=>po.style.transform=''}
+
+/* floor plan */
+const J=[['Junior Architect','Svasa Architects, November 2023 to April 2024',['Supported high-end residential and hospitality projects.','Worked with engineers and contractors to keep the site true to design intent.','Improved timelines and client communication through careful documentation.'],[180,140]],
+['Junior Interior Designer and Social Media Manager','Dawning Era Architects, May 2024 to April 2025',['Took residential and commercial interiors from concept to site.','Built layouts, mood boards and material selections.','Planned and produced content across four platforms.'],[430,140]],
+['Interior Designer and Brand Specialist','House of Aarch 6, May 2025 to present',['Lead end-to-end luxury residential interiors.','Draw and visualise in AutoCAD, SketchUp, Enscape and Lumion.','Run the firm’s visual and social media presence.'],[430,265]],
+['Master of Design, in progress','Lovely Professional University, July 2025 to 2027',['Studying Industrial and Product Design.','Interested in sustainable design, smart living and product development.'],[145,265]]];
+function go(i){const[t,w,l,[x,y]]=J[i];$('#walker').style.transform=`translate(${x}px,${y}px)`;$('#jinfo').innerHTML=`<h3>${t}</h3><p class="when">${w}</p><ul>${l.map(s=>`<li>${s}</li>`).join('')}</ul>`;$$('.room').forEach(r=>r.classList.toggle('on',+r.dataset.r==i));tick(700,.08)}
+$$('.room').forEach(r=>{r.onclick=()=>go(+r.dataset.r);r.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go(+r.dataset.r)}}});
+go(2);
+
+/* copy, cursor, magnet, tape, nav */
+$('#copy').onclick=()=>{const fail=()=>{const r=document.createRange();r.selectNodeContents($('#mail'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Email selected. Press copy.')};
+ navigator.clipboard?navigator.clipboard.writeText('iamashishrout@gmail.com').then(()=>toast('Email copied'),fail):fail();tick(2200)};
+$('#up').onclick=e=>{e.preventDefault();scrollTo({top:0})};
+const ring=$('#ring');
+addEventListener('pointermove',e=>{ring.style.translate=`${e.clientX}px ${e.clientY}px`;ring.firstChild.textContent=`x ${Math.round(e.clientX)}  y ${Math.round(e.clientY)}`;ring.classList.toggle('big',!!e.target.closest('button,a,input,.room,.stage'))},{passive:true});
+addEventListener('pointerdown',e=>{if(calm)return;const d=document.createElement('i');d.className='rip';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),500)});
+$$('.btn:not(#dockbtn)').forEach(b=>{if(calm)return;b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`};b.onpointerleave=()=>b.style.transform=''});
+function scrolled(){$('#tape').style.transform=`scaleX(${scrollY/Math.max(1,root.scrollHeight-innerHeight)})`;let c;$$('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=s.id});$$('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+c))}
+addEventListener('scroll',scrolled,{passive:true});scrolled();
+const title=document.title;document.addEventListener('visibilitychange',()=>document.title=document.hidden?'You left the lights on':title);
+</script>
+</body>
+</html>
